@@ -1,0 +1,24 @@
+{% extends "main.html" %}
+
+{#
+  Links to a lexicon entry have the form <section>/#<id>, for example
+  perfusionModels/#Patlak. Links without the "#" (perfusionModels/Patlak)
+  have been used in published papers. That path does not exist and ends up
+  here, so send it on to the entry it was meant for.
+#}
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    (function () {
+      var sections = ["quantities", "perfusionModels", "perfusionProcesses", "generalPurposeProcesses"];
+      var match = window.location.pathname.match(/^(.*\/)([^\/]+)\/([^\/]+)\/?$/);
+      if (match && sections.indexOf(match[2]) !== -1) {
+        window.location.replace(match[1] + match[2] + "/#" + match[3]);
+      }
+    })();
+  </script>
+{% endblock %}
+
+{% block content %}
+  <h1>404 - Not found</h1>
+{% endblock %}

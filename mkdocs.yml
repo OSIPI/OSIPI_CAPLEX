@@ -9,6 +9,7 @@ copyright: >
 
 theme:
   name: material
+  custom_dir: overrides
   logo: osipiImgs/OSIPI_logo.png
   favicon: osipiImgs/OSIPI_logo_only_square.png
   features:
